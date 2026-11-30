@@ -8,11 +8,11 @@ package Modelo;
  *
  * @author April
  */
-public class Multiplicacion extends Operaciones{
+public class Multiplicacion extends Operaciones {
+
     private String[] preguntas = {};
-    
+
     private int[] respuestas = {};
-    
 
     @Override
     public int calcularResultado(int a, int b) {
@@ -21,7 +21,12 @@ public class Multiplicacion extends Operaciones{
 
     @Override
     public String obtenerInformacion(int a, int b) {
-        return "Para sumar juntamos dos cantidades " + a + " x " + b + " = " + (a * b);
+        return "¡Multiplicar es sumar grupos iguales rápido! \n"
+                + "\n"
+                + "Imagina que tienes 2 platos y en cada plato hay 4 galletas \n"
+                + "\n"
+                + "En vez de contar una por una (4 + 4), dices:\n"
+                + "2 veces 4 es igual a 8. (2 × 4) = 8";
     }
 
     public String getPreguntas(int posicion) {
@@ -31,8 +36,8 @@ public class Multiplicacion extends Operaciones{
     public int getRespuestas(int posicion) {
         return respuestas[posicion];
     }
-    
-    public int cantidadPreguntas(){
+
+    public int cantidadPreguntas() {
         return preguntas.length;
     }
 }

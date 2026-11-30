@@ -8,11 +8,11 @@ package Modelo;
  *
  * @author April
  */
-public class Resta extends Operaciones{
+public class Resta extends Operaciones {
+
     private String[] preguntas = {};
-    
+
     private int[] respuestas = {};
-    
 
     @Override
     public int calcularResultado(int a, int b) {
@@ -21,7 +21,13 @@ public class Resta extends Operaciones{
 
     @Override
     public String obtenerInformacion(int a, int b) {
-        return "Para sumar juntamos dos cantidades " + a + " - " + b + " = " + (a - b);
+        return "¡Restar es quitar o ver cuánto queda! \n"
+                + "\n"
+                + "Imagina que tienes 8 galletas \n"
+                + "y te comes 2 \n"
+                + "\n"
+                + "Si quitas 2, te quedan: 7, 6\n"
+                + "¡Te quedan 6 galletas! (8 - 2) = 6";
     }
 
     public String getPreguntas(int posicion) {
@@ -31,8 +37,18 @@ public class Resta extends Operaciones{
     public int getRespuestas(int posicion) {
         return respuestas[posicion];
     }
-    
-    public int cantidadPreguntas(){
+
+    public int cantidadPreguntas() {
         return preguntas.length;
+    }
+
+    @Override
+    public void generarNumeros(int max) {
+        super.generarNumeros(max);
+        if (getNum1() < getNum2()) {        // el mayor siempre va primero
+            int temp = getNum1();
+            setNum1(getNum2());
+            setNum2(temp);
+        }
     }
 }

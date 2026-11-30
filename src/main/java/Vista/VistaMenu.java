@@ -4,6 +4,8 @@
  */
 package Vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author user
@@ -18,6 +20,24 @@ public class VistaMenu extends javax.swing.JFrame {
     public VistaMenu() {
         initComponents();
     }
+    
+    
+public void addMenuListener( ActionListener l) {
+    btnSuma.setActionCommand("SUMA");
+    btnResta.setActionCommand("RESTA");
+    btnMultiplicacion.setActionCommand("MULTIPLICACION");
+    btnDivision.setActionCommand("DIVISION");
+    btnSalir.setActionCommand("SALIR");
+    
+    
+    btnSuma.addActionListener(l);
+    btnResta.addActionListener(l);
+    btnMultiplicacion.addActionListener(l);
+    btnDivision.addActionListener(l);
+    btnSalir.addActionListener(l);
+}
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -32,79 +52,97 @@ public class VistaMenu extends javax.swing.JFrame {
         lblTitulo = new javax.swing.JLabel();
         btnSuma = new javax.swing.JButton();
         btnResta = new javax.swing.JButton();
-        btnMultiplicacion = new javax.swing.JButton();
         btnDivision = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        btnMultiplicacion = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(204, 255, 204));
 
-        pnlBack.setBackground(new java.awt.Color(0, 255, 204));
-        pnlBack.setForeground(new java.awt.Color(0, 204, 204));
-        pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlBack.setBackground(new java.awt.Color(204, 204, 255));
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblTitulo.setText("Menu Mate ");
+        lblTitulo.setBackground(new java.awt.Color(204, 255, 204));
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitulo.setText("Menu Mate Acletas ");
 
         btnSuma.setIcon(new javax.swing.ImageIcon(getClass().getResource("/suma_240x145.png"))); // NOI18N
         btnSuma.setBorderPainted(false);
         btnSuma.setContentAreaFilled(false);
+        btnSuma.setFocusPainted(false);
 
         btnResta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resta_240x145.png"))); // NOI18N
         btnResta.setBorderPainted(false);
         btnResta.setContentAreaFilled(false);
-
-        btnMultiplicacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/multiplicacion_240x145.png"))); // NOI18N
-        btnMultiplicacion.setBorderPainted(false);
-        btnMultiplicacion.setContentAreaFilled(false);
+        btnResta.setFocusPainted(false);
 
         btnDivision.setIcon(new javax.swing.ImageIcon(getClass().getResource("/division_240x145.png"))); // NOI18N
         btnDivision.setBorderPainted(false);
         btnDivision.setContentAreaFilled(false);
 
-        jButton1.setText("SALIR");
+        btnMultiplicacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/multiplicacion_240x145.png"))); // NOI18N
+        btnMultiplicacion.setBorderPainted(false);
+        btnMultiplicacion.setContentAreaFilled(false);
+
+        btnSalir.setBackground(new java.awt.Color(204, 255, 204));
+        btnSalir.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnSalir.setText("SALIR");
+        btnSalir.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+
+        javax.swing.GroupLayout pnlBackLayout = new javax.swing.GroupLayout(pnlBack);
+        pnlBack.setLayout(pnlBackLayout);
+        pnlBackLayout.setHorizontalGroup(
+            pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBackLayout.createSequentialGroup()
+                .addGap(93, 93, 93)
+                .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnSuma)
+                    .addComponent(btnMultiplicacion))
+                .addGap(153, 153, 153)
+                .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 151, Short.MAX_VALUE)
+                .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnResta)
+                    .addComponent(btnDivision))
+                .addGap(89, 89, 89))
+            .addGroup(pnlBackLayout.createSequentialGroup()
+                .addGap(375, 375, 375)
+                .addComponent(lblTitulo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlBackLayout.setVerticalGroup(
+            pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackLayout.createSequentialGroup()
+                .addGap(62, 62, 62)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackLayout.createSequentialGroup()
+                        .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(27, 27, 27))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackLayout.createSequentialGroup()
+                        .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(btnResta)
+                            .addComponent(btnSuma))
+                        .addGap(62, 62, 62)
+                        .addGroup(pnlBackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackLayout.createSequentialGroup()
+                                .addComponent(btnMultiplicacion)
+                                .addGap(37, 37, 37))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackLayout.createSequentialGroup()
+                                .addComponent(btnDivision)
+                                .addGap(15, 15, 15))))))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(158, 158, 158)
-                .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnResta)
-                            .addComponent(btnSuma)
-                            .addComponent(btnMultiplicacion)
-                            .addComponent(btnDivision)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(74, 74, 74)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(76, 76, 76)
-                        .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 30, Short.MAX_VALUE))
+            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnSuma)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnResta)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnMultiplicacion)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnDivision)
-                .addGap(18, 18, 18)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(158, Short.MAX_VALUE))
+            .addComponent(pnlBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -116,8 +154,8 @@ public class VistaMenu extends javax.swing.JFrame {
     private javax.swing.JButton btnDivision;
     private javax.swing.JButton btnMultiplicacion;
     private javax.swing.JButton btnResta;
+    private javax.swing.JButton btnSalir;
     private javax.swing.JButton btnSuma;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
